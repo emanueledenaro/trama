@@ -5,6 +5,8 @@ import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./index.css";
+// Under Tauri the bridge is set here; under Electron the preload already set it (Rust migration, phase 0).
+import "./lib/tauriBridge";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 
