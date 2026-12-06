@@ -17,6 +17,21 @@ jobs:
         run: node --test scripts/licenses/lib.test.mjs scripts/release/lib.test.mjs scripts/release/cli.test.mjs
       - name: Licenze delle dipendenze
         run: node scripts/licenses/cli.mjs app/package-lock.json
+  audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Blocks a known moderate, high or critical vulnerability in what ships
+      # with the app. Build tools (electron-builder) stay out: they never run
+      # on the person's computer.
+      - name: Vulnerabilità delle dipendenze dell'app
+        run: npm audit --omit=dev --audit-level=moderate
   review:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
